@@ -8,7 +8,6 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^17.2.2",
@@ -23,5 +22,14 @@
     "@babel/node": "^7.28.0",
     "@babel/preset-env": "^7.28.3",
     "nodemon": "^3.1.10"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thanhbvph57311/WEB20204.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Thanhbvph57311/WEB20204/issues"
+  },
+  "homepage": "https://github.com/Thanhbvph57311/WEB20204#readme",
+  "description": ""
 }
