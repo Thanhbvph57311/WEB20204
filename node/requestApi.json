@@ -2,7 +2,7 @@
   "info": {
     "name": "Học nodejs",
     "_postman_id": "demo-collection-2025",
-    "description": "Collection các endpoint API cho dự án NodeNew",
+    "description": "Collection các endpoint API cho dự án NodeNew (bổ sung Auth + Author)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -58,7 +58,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Product Name\",\n  \"price\": 100,\n \"description\": \"mô tả test\",\n}"
+              "raw": "{\n  \"name\": \"Product Name\",\n  \"price\": 100,\n  \"description\": \"mô tả test\"\n}"
             },
             "url": {
               "raw": "http://localhost:3000/api/products",
@@ -76,7 +76,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Product Name\",\n  \"price\": 100\n, \"description\": \"mô tả test\",\n}"
+              "raw": "{\n  \"name\": \"Product Name\",\n  \"price\": 200,\n  \"description\": \"cập nhật mô tả\"\n}"
             },
             "url": {
               "raw": "http://localhost:3000/api/products/:id",
@@ -200,6 +200,160 @@
               "host": ["localhost"],
               "port": "3000",
               "path": ["api", "posts"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Đăng ký (Register)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bùi Văn Thành\",\n  \"email\": \"thanh@example.com\",\n  \"password\": \"123456\",\n  \"role\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Đăng nhập (Login)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"thanh@example.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Danh sách người dùng (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer <token-admin>" }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "users"]
+            }
+          }
+        },
+        {
+          "name": "Thông tin cá nhân (Profile)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer <token>" }],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/profile",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "profile"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Author",
+      "item": [
+        {
+          "name": "Danh sách tác giả",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/authors",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "authors"]
+            }
+          }
+        },
+        {
+          "name": "Chi tiết tác giả theo ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/authors/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "authors", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Thêm tác giả mới",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"J.K. Rowling\",\n  \"bio\": \"Tác giả của Harry Potter\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/authors",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "authors"]
+            }
+          }
+        },
+        {
+          "name": "Cập nhật tác giả",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Tác giả tiểu thuyết nổi tiếng.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/authors/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "authors", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Xóa tác giả",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/authors/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "authors", ":id"]
             }
           }
         }
