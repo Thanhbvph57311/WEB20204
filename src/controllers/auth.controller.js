@@ -15,6 +15,7 @@ export const register = async (req, res) => {
       name,
       email,
       password: hashedPassword,
+      role,
     });
 
     const token = jwt.sign({ id: user._id, role: user.role }, "SECRET_KEY", {
