@@ -1,19 +1,12 @@
 import { Router } from "express";
 
-import productsRouter from "././products.js";
-import userRouter from "./user.js";
-import postsRouter from "./posts.js";
-import categoriesRouter from "./categories.route.js";
-import authorRouter from "./author.js";
-import authRouter from "./auth.js";
+import studentRouters from "./students.router";
+import courseRouters from "./course.routers";
 
 const router = Router();
 
-router.use("/products", productsRouter);
-router.use("/user", userRouter);
-router.use("/posts", postsRouter);
-router.use("/categories", categoriesRouter);
-router.use("/author", authorRouter);
-router.use("/auth", authRouter);
+router.use("/students", studentRouters);
+
+router.use("/course", courseRouters);
 
 export default router;
